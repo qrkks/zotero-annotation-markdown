@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { createHash } from "node:crypto";
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
@@ -70,6 +70,8 @@ describe("XPI with GitHub-generated source downloads", () => {
     expect(xpi.get("SOURCE.txt")).toContain(sourceSha256);
     expect(await readdir(path.join(root, "dist"))).toEqual(["addon", "updates.json", releaseAssetName]);
     expect(await validateXpiSource({ xpiBytes: bytes, version: "1.2.3", sourceSha256 })).toEqual([]);
+    await expect(readFile(path.join(root, "updates.json"))).rejects.toMatchObject({ code: "ENOENT" });
+    await copyFile(path.join(root, "dist", "updates.json"), path.join(root, "updates.json"));
     const options = { root, tag: "v1.2.3" };
     const result = await verifyRelease(options);
     expect(result.source).toEqual(source);
@@ -79,8 +81,15 @@ describe("XPI with GitHub-generated source downloads", () => {
   test("is deterministic and changes source identity even when runtime output stays the same", async () => {
     const root = await fixture(); await packageArtifacts({ root }); const first = await xpiBytes(root);
     await packageArtifacts({ root }); expect(await xpiBytes(root)).toEqual(first);
+    const publishedManifest = path.join(root, "updates.json");
+    await copyFile(path.join(root, "dist", "updates.json"), publishedManifest);
+    const publishedManifestBytes = await readFile(publishedManifest);
     await writeFile(path.join(root, "src/plugin.ts"), "export const source = 'changed';\n");
     await packageArtifacts({ root }); const changed = await xpiBytes(root);
+    expect(await readFile(publishedManifest)).toEqual(publishedManifestBytes);
+    await expect(verifyRelease({ root, tag: "v1.2.3" })).rejects.toThrow(
+      "updates.json does not match the packaged XPI and release metadata"
+    );
     expect(hash(changed)).not.toBe(hash(first));
     expect((await unpack(changed)).get("plugin.js")).toBe((await unpack(first)).get("plugin.js"));
     const sourceSha256 = await createProjectSourceHash(root);
@@ -105,6 +114,7 @@ describe("XPI with GitHub-generated source downloads", () => {
 
   test("verifies an extracted repository snapshot against the packaged source checksum", async () => {
     const root = await fixture(), sourceRoot = await fixture(); await packageArtifacts({ root });
+    await copyFile(path.join(root, "dist", "updates.json"), path.join(root, "updates.json"));
     const options = { root, sourceRoot, tag: "v1.2.3" };
     await expect(verifyRelease(options)).resolves.toMatchObject({ source: createSourceLinks("1.2.3") });
     await writeFile(path.join(sourceRoot, "src/plugin.ts"), "export const source = 'different';\n");

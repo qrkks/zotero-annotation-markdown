@@ -31,6 +31,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
         with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.sha }}
           fetch-depth: 0
 
       - name: Install pnpm
@@ -60,7 +61,6 @@ jobs:
         run: find dist/addon -type f -print0 | sort -z | xargs -0 sha256sum
 
       - name: Ensure generated update manifest is committed
-        if: github.event_name == 'push' && github.ref_type == 'tag'
         run: git diff --exit-code -- updates.json
 
       - name: Ensure release does not already exist

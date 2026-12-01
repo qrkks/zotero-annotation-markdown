@@ -65,12 +65,12 @@ This release line prioritizes real-host validation on the latest Zotero 10 versi
 
 1. Start from a clean checkout or worktree, then update the version in `package.json`, `addon/manifest.json`, and `tests/version.test.ts`. Update `pnpm-lock.yaml` when dependencies change.
 2. Update `CHANGELOG.md` and both languages of any affected documentation.
-3. Run `pnpm run verify`, `pnpm audit --prod`, `pnpm run release:verify v<version>`, and `git diff --check`.
+3. Run `pnpm run verify` and `pnpm audit --prod`. Packaging writes the candidate update manifest to `dist/updates.json`. For a new release, copy it to the repository root with `Copy-Item dist/updates.json updates.json`, then run `pnpm run release:verify v<version>` and `git diff --check`.
 4. Complete the real-Zotero smoke test against the exact XPI produced by that checkout.
 5. Commit the version files, affected documentation, and generated `updates.json`. Confirm `git diff --exit-code -- updates.json`, then push the release commit and wait for the normal CI workflow to pass.
 6. Create an annotated `v<version>` tag on that commit and push the tag. The tag-triggered `Release` workflow repeats all verification, creates the GitHub Release, uploads only the XPI, verifies its published digest, and checks the GitHub-generated ZIP against the XPI’s project-source checksum. Keep existing release tags and their source available.
 
-Do not run `gh release create` manually during the normal release path. A manually dispatched dry run validates the current checkout without publishing:
+Do not run `gh release create` manually during the normal release path. A manually dispatched dry run checks out and validates the specified existing tag without publishing:
 
 ```powershell
 gh workflow run release.yml -f tag=v<version>

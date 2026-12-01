@@ -65,12 +65,12 @@ pnpm run verify
 
 1. 从干净检出或独立工作树开始，然后更新 `package.json`、`addon/manifest.json` 和 `tests/version.test.ts` 中的版本号；依赖发生变化时同步更新 `pnpm-lock.yaml`。
 2. 更新 `CHANGELOG.md`，并同步修改受影响文档的中英文版本。
-3. 运行 `pnpm run verify`、`pnpm audit --prod`、`pnpm run release:verify v<version>` 和 `git diff --check`。
+3. 运行 `pnpm run verify` 和 `pnpm audit --prod`。打包会生成 `dist/updates.json`。准备新版本发布时，运行 `Copy-Item dist/updates.json updates.json` 将清单复制到仓库根目录，再运行 `pnpm run release:verify v<version>` 和 `git diff --check`。
 4. 使用该检出生成的准确 XPI 完成真实 Zotero 冒烟测试。
 5. 提交版本文件、受影响的文档与生成的 `updates.json`。确认 `git diff --exit-code -- updates.json`，然后推送发布提交，并等待常规 CI 工作流通过。
 6. 在该提交上创建带注释的 `v<version>` 标签并推送。标签触发的 `Release` 工作流会重新执行全部验证、创建 GitHub Release、只上传 XPI、核对其线上摘要，并检查 GitHub 自动源码 ZIP 是否匹配 XPI 中的项目源码校验值。保留既有发布标签及其源码的可用性。
 
-正常发布流程中不要手工运行 `gh release create`。可手工触发 dry-run，只验证当前检出内容而不发布：
+正常发布流程中不要手工运行 `gh release create`。手工触发 dry-run 时，工作流会检出并验证指定的已有标签，无需发布：
 
 ```powershell
 gh workflow run release.yml -f tag=v<version>

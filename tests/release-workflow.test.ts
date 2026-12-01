@@ -52,6 +52,7 @@ describe("release workflow", () => {
 
     expect(workflow).toContain("pnpm install --frozen-lockfile");
     expect(workflow).toContain("fetch-depth: 0");
+    expect(workflow).toContain("ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.sha }}");
     expect(workflow).toContain("pnpm run verify");
     expect(workflow).toContain("pnpm audit --prod");
     expect(workflow).toContain('pnpm run release:verify "$RELEASE_TAG"');

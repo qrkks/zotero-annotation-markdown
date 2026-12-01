@@ -25,7 +25,6 @@ export async function packageArtifacts({ root = process.cwd() } = {}) {
 
   const xpiHash = createHash("sha256").update(xpiBytes).digest("hex");
   const updateManifest = `${JSON.stringify(createUpdateManifest({ packageJson, manifest, xpiHash }), null, 2)}\n`;
-  await writeFile(path.join(root, "updates.json"), updateManifest);
   await writeFile(path.join(root, "dist", "updates.json"), updateManifest);
   return { xpiHash, sourceSha256 };
 }
