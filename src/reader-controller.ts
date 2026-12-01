@@ -209,6 +209,7 @@ export function createReaderController({
   let focusInHandler: EventListener | undefined;
   let focusOutHandler: EventListener | undefined;
   let editingResumeTimer: number | undefined;
+  let editingRemovalObserver: MutationObserver | undefined;
   let pausedComment: HTMLElement | undefined;
   let editPauseStartedAt = 0;
   let pausedMutationDiagnosticsTimer: number | undefined;
@@ -497,6 +498,7 @@ export function createReaderController({
       stopScrollTargetTracking = undefined;
       runShutdownStep(() => observer?.disconnect());
       observer = undefined;
+      runShutdownStep(stopObservingEditingRemoval);
       runShutdownStep(() => visibilityObserver?.disconnect?.());
       visibilityObserver = undefined;
       runShutdownStep(() => {
@@ -2017,6 +2019,7 @@ export function createReaderController({
     }
 
     const wasRenderingPausedGlobally = renderingPausedGlobally;
+    stopObservingEditingRemoval();
     pausedComment = comment;
     renderingPausedGlobally = !adapter.isPopupComment?.(comment);
     removeOffscreenRenderedNode(comment);
@@ -2039,6 +2042,7 @@ export function createReaderController({
     if (renderingPausedGlobally) {
       disconnectMutationObserverForEditing();
       disconnectVisibilityObserverForEditing();
+      observeEditingRemoval(comment);
     } else if (wasRenderingPausedGlobally) {
       restoreLazyObservationAfterEditing();
       registerMutationObserver();
@@ -2051,6 +2055,25 @@ export function createReaderController({
       }
     }
     logEditLifecycle("pause");
+  }
+
+  function observeEditingRemoval(comment: HTMLElement): void {
+    if (!MutationObserverRef) return;
+
+    // Watch the path out of the editor without observing edits in its subtree.
+    editingRemovalObserver = new MutationObserverRef(() => {
+      if (pausedComment === comment && !comment.isConnected && editingResumeTimer === undefined) {
+        scheduleEditingResume(comment);
+      }
+    });
+    for (let parent = comment.parentNode; parent; parent = parent.parentNode) {
+      editingRemovalObserver.observe(parent, { childList: true });
+    }
+  }
+
+  function stopObservingEditingRemoval(): void {
+    editingRemovalObserver?.disconnect();
+    editingRemovalObserver = undefined;
   }
 
   function scheduleEditingResume(
@@ -2095,12 +2118,14 @@ export function createReaderController({
 
     flushPausedMutationDiagnostics();
     const pausedForMs = Math.max(0, nowRef() - editPauseStartedAt).toFixed(1);
+    const detachedSidebarComment = renderingPausedGlobally && !comment.isConnected;
+    stopObservingEditingRemoval();
     pausedComment = undefined;
     renderingPausedGlobally = false;
     adapter.finishEditing?.(comment);
     const renderTargets = committedEdit
       ? adapter.getCommentNodesForAnnotationID?.(committedEdit.annotationID) ?? [comment]
-      : [comment];
+      : comment.isConnected ? [comment] : [];
     if (committedEdit) {
       for (const representation of renderTargets) {
         adapter.setCommittedSource?.(representation, committedEdit.source);
@@ -2110,7 +2135,7 @@ export function createReaderController({
       deleteCachedRender(comment);
     }
     const startedAt = isPerformanceDiagnosticsEnabled() ? nowRef() : 0;
-    const result = handleCommentNodes(renderTargets, { force: true });
+    const result = renderTargets.length > 0 ? handleCommentNodes(renderTargets, { force: true }) : undefined;
     svgBadges.refresh();
     if (repositionPopupAfterRender) schedulePopupRepositionAfterRender(comment);
     if (escapeScrollRecovery?.comment === comment) escapeScrollRecovery.recovery.afterRender();
@@ -2120,7 +2145,11 @@ export function createReaderController({
         `handled=${result?.handled ?? 0} durationMs=${Math.max(0, nowRef() - startedAt).toFixed(1)}`
       );
     }
-    restoreLazyObservationAfterEditing();
+    if (detachedSidebarComment) {
+      renderNowInternal();
+    } else {
+      restoreLazyObservationAfterEditing();
+    }
     registerMutationObserver();
   }
 

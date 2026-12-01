@@ -680,6 +680,29 @@ describe("createAnnotationSidebarAdapter", () => {
     expect(comment.querySelector("[data-annotation-markdown-fast-editor='true']")).toBeNull();
   });
 
+  test.each(["annotation selected", "annotation-popup"])("keeps a read-only %s comment in preview mode", (containerClass) => {
+    document.body.innerHTML = `
+      <div data-annotation-id="a1" class="${containerClass}">
+        <div class="preview read-only">
+          <div class="comment"><div class="editor read-only"><div class="content">**old**</div></div></div>
+        </div>
+      </div>
+    `;
+    const commitComment = vi.fn(() => true);
+    const adapter = createAnnotationSidebarAdapter({ document, isFastEditorEnabled: () => true, commitComment });
+    const comment = queryElement(document, ".comment", HTMLElement);
+    const nativeContent = queryElement(comment, ".content");
+    adapter.applyRenderedHtml(comment, "<strong>old</strong>");
+    const preview = queryElement(comment, ".annotation-markdown-rendered", HTMLElement);
+
+    expect(adapter.tryShowFastEditorForTarget(nativeContent)).toBe(false);
+    expect(adapter.tryShowFastEditorForAnnotationID("a1")).toBe(false);
+    preview.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }));
+    expect(adapter.hasActiveFastEditor()).toBe(false);
+    expect(preview.hidden).toBe(false);
+    expect(commitComment).not.toHaveBeenCalled();
+  });
+
   test("cleans a fast editor and restores Zotero source on plugin reset", () => {
     document.body.innerHTML = `
       <div data-annotation-id="a1" class="annotation selected">

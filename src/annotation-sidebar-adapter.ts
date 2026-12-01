@@ -1801,6 +1801,14 @@ function preservePopupEditorHeight(
 }
 
 function canEnterEditing(node: HTMLElement): boolean {
+  // A collapsed sidebar editor can be temporarily read-only. The host preview
+  // carries the annotation's permission independently of its expansion state.
+  const nativePreview = node.closest(".preview");
+  if (nativePreview?.classList.contains("read-only") ||
+      (!nativePreview && getSourceNode(node)?.closest(".editor.read-only"))) {
+    return false;
+  }
+
   if (node.closest(".annotation-popup")) {
     return true;
   }

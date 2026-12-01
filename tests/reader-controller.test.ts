@@ -2423,14 +2423,54 @@ describe("createReaderController", () => {
     queryElement(document, "#outside", HTMLElement).focus();
     vi.runAllTimers();
 
-    expect(observerInstances).toHaveLength(3);
+    const editRemovalObserver = observerInstances[2];
+    expect(observerInstances).toHaveLength(4);
     // The outline observer remains mounted while the render observer pauses;
     // the final instance is the newly registered render observer.
     expect(observerInstances[1].disconnect).not.toHaveBeenCalled();
-    expect(observerInstances[2].observe).toHaveBeenCalledTimes(1);
+    expect(editRemovalObserver.disconnect).toHaveBeenCalledTimes(1);
+    expect(observerInstances[3].observe).toHaveBeenCalledTimes(1);
 
     controller.stop();
     vi.useRealTimers();
+  });
+
+  test("resumes rendering when the focused native sidebar row is removed without focusout", async () => {
+    vi.useFakeTimers();
+    document.body.innerHTML = `
+      <div class="annotations">
+        <div data-sidebar-annotation-id="a1" class="annotation selected">
+          <div class="comment"><div class="content" tabindex="0">**editing**</div></div>
+        </div>
+      </div>
+    `;
+    const adapter = createAnnotationSidebarAdapter({ document });
+    const controller = createReaderController({
+      reader: { document }, adapter,
+      renderer: { render: (source: string) => `<p>${source}</p>` },
+      settings: createSettingsStub({ isEnabled: () => true }),
+      MutationObserver: window.MutationObserver
+    });
+    try {
+      await controller.start();
+      const content = queryElement(document, ".content", HTMLElement);
+      const focusout = vi.fn();
+      content.addEventListener("focusout", focusout);
+      content.focus();
+      queryElement(document, ".annotations").innerHTML = `
+        <div data-sidebar-annotation-id="a2" class="annotation">
+          <div class="comment"><div class="content">**new**</div></div>
+        </div>
+      `;
+      await Promise.resolve();
+      await vi.runAllTimersAsync();
+
+      expect(focusout).not.toHaveBeenCalled();
+      expect(adapter.isRendered(queryElement(document, ".comment", HTMLElement))).toBe(true);
+    } finally {
+      controller.stop();
+      vi.useRealTimers();
+    }
   });
 
   test("restores the active rendered comment to native DOM while editing", async () => {
