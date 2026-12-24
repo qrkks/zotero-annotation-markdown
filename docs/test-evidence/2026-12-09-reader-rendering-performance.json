@@ -1,0 +1,2278 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "environment": {
+    "os": "Windows",
+    "zoteroVersion": "10.0.10",
+    "geckoMajor": 140,
+    "basePluginVersion": "0.16.4",
+    "baseCheckout": "a08e56d",
+    "baseXpiSha256": "08257546d6be8a84e61f5b9911b8dd4de5a3cc75f4c29dcc53eacf75dad118e3",
+    "finalIntegratedPrototypeVersion": "0.16.4.2",
+    "finalIntegratedPrototypeXpiSha256": "188f2461d28219fe546d828f7d81e7fd8e629cb59acfd8e00d1f009fa6efde2f",
+    "isolation": "Dedicated Zotero profile with copied PDFs, annotations and existing crop cache. Original test XPI restored byte for byte after the integrated test."
+  },
+  "discardedMeasurements": [
+    "An early integrated-Worker pass ran with hidden Reader windows. Its frame timings were discarded. The final pass required visible startup frame markers.",
+    "The diagnostics log contained non-UTF-8 source samples. The benchmark decoded bytes with replacement and aggregated ASCII numeric fields."
+  ],
+  "syntheticSidebar": {
+    "zoteroVersion": "10.0.10",
+    "pluginVersion": "0.16.4",
+    "checkout": "a08e56d",
+    "notes": [
+      "Windows and Zotero Gecko, isolated profile and synthetic PDFs.",
+      "Auto render strategy, KaTeX HTML+MathML, outline and popup preview off, SVG/Mermaid on only in their respective test.",
+      "Native-sidebar control leaves the extension installed and turns off sidebar Markdown rendering.",
+      "PDF file/app already warmed. Each trial uses a newly reopened Reader with a fresh controller.",
+      "Frame timing is the second requestAnimationFrame callback after DOM insertion. Scrolling uses 12 equally spaced jumps per direction.",
+      "The component benchmark uses the same renderer with local timing instrumentation in Zotero's Gecko main window. Generation includes KaTeX and diagrams, and Mermaid includes its SVG stage.",
+      "Diagnostic reader decodes trace bytes lossily to tolerate non-UTF-8 sampled annotation text. Only ASCII numeric fields are aggregated."
+    ],
+    "startup": {
+      "nativeSidebar": {
+        "runs": [
+          {
+            "tag": "startup-1",
+            "nativeRowsFrameMs": 1489.6,
+            "markdownPreviewFrameMs": null,
+            "scrollDown": {
+              "count": 81,
+              "p95Ms": 16.68000000000029,
+              "maxMs": 16.68000000000029,
+              "over33Ms": 0
+            },
+            "scrollBack": {
+              "count": 80,
+              "p95Ms": 16.68000000000029,
+              "maxMs": 16.68000000000029,
+              "over33Ms": 0
+            }
+          },
+          {
+            "tag": "startup-2",
+            "nativeRowsFrameMs": 2096.58,
+            "markdownPreviewFrameMs": null,
+            "scrollDown": {
+              "count": 68,
+              "p95Ms": 50,
+              "maxMs": 50,
+              "over33Ms": 6
+            },
+            "scrollBack": {
+              "count": 74,
+              "p95Ms": 16.68000000000029,
+              "maxMs": 16.68000000000029,
+              "over33Ms": 0
+            }
+          },
+          {
+            "tag": "startup-3",
+            "nativeRowsFrameMs": 1506.55,
+            "markdownPreviewFrameMs": null,
+            "scrollDown": {
+              "count": 81,
+              "p95Ms": 16.68000000000029,
+              "maxMs": 16.68000000000029,
+              "over33Ms": 0
+            },
+            "scrollBack": {
+              "count": 80,
+              "p95Ms": 16.68000000000029,
+              "maxMs": 16.68000000000029,
+              "over33Ms": 0
+            }
+          }
+        ],
+        "nativeRowsFrameMedianMs": 1506.55,
+        "markdownPreviewFrameMedianMs": null,
+        "rowsFrameToPreviewFrameMedianMs": null,
+        "scrollDownFrameP95MedianMs": 16.68,
+        "scrollBackFrameP95MedianMs": 16.68,
+        "scrollDownFrameMaxMedianMs": 16.68,
+        "scrollBackFrameMaxMedianMs": 16.68
+      },
+      "markdownSidebar": {
+        "runs": [
+          {
+            "tag": "startup-1",
+            "nativeRowsFrameMs": 1597.37,
+            "markdownPreviewFrameMs": 1901.37,
+            "scrollDown": {
+              "count": 70,
+              "p95Ms": 50,
+              "maxMs": 83.34000000000015,
+              "over33Ms": 7
+            },
+            "scrollBack": {
+              "count": 69,
+              "p95Ms": 50,
+              "maxMs": 50,
+              "over33Ms": 5
+            }
+          },
+          {
+            "tag": "startup-2",
+            "nativeRowsFrameMs": 1590.08,
+            "markdownPreviewFrameMs": 2126.08,
+            "scrollDown": {
+              "count": 72,
+              "p95Ms": 33.340000000000146,
+              "maxMs": 50,
+              "over33Ms": 1
+            },
+            "scrollBack": {
+              "count": 72,
+              "p95Ms": 33.340000000000146,
+              "maxMs": 50,
+              "over33Ms": 3
+            }
+          },
+          {
+            "tag": "startup-3",
+            "nativeRowsFrameMs": 1763.96,
+            "markdownPreviewFrameMs": 2077.96,
+            "scrollDown": {
+              "count": 68,
+              "p95Ms": 50,
+              "maxMs": 50,
+              "over33Ms": 4
+            },
+            "scrollBack": {
+              "count": 71,
+              "p95Ms": 33.340000000000146,
+              "maxMs": 50,
+              "over33Ms": 3
+            }
+          }
+        ],
+        "nativeRowsFrameMedianMs": 1597.37,
+        "markdownPreviewFrameMedianMs": 2077.96,
+        "rowsFrameToPreviewFrameMedianMs": 314,
+        "scrollDownFrameP95MedianMs": 50,
+        "scrollBackFrameP95MedianMs": 33.34,
+        "scrollDownFrameMaxMedianMs": 50,
+        "scrollBackFrameMaxMedianMs": 50
+      }
+    },
+    "sidebarDiagnostics": {
+      "plain": {
+        "annotationsPerPdf": 40,
+        "samples": 117,
+        "cacheHits": 0,
+        "markdownPerSampleMeanMs": 2.95,
+        "domPerSampleMeanMs": 1.08,
+        "markdownShareOfMarkdownPlusDomPct": 73.25,
+        "totalPerSampleP95MedianMs": 11,
+        "scanMs": [
+          [
+            8
+          ],
+          [
+            8
+          ],
+          [
+            5
+          ]
+        ],
+        "scrollDownDeltas": [
+          {
+            "samples": 32,
+            "markdownMs": 90,
+            "domMs": 39
+          },
+          {
+            "samples": 33,
+            "markdownMs": 111,
+            "domMs": 30
+          },
+          {
+            "samples": 31,
+            "markdownMs": 101,
+            "domMs": 41
+          }
+        ],
+        "scrollBackDeltas": [
+          {
+            "samples": 1,
+            "cacheHits": 0,
+            "markdownMs": 1,
+            "domMs": 0
+          },
+          {
+            "samples": 0,
+            "cacheHits": 0,
+            "markdownMs": 0,
+            "domMs": 0
+          },
+          {
+            "samples": 2,
+            "cacheHits": 0,
+            "markdownMs": 5,
+            "domMs": 2
+          }
+        ]
+      },
+      "math": {
+        "annotationsPerPdf": 40,
+        "samples": 111,
+        "cacheHits": 0,
+        "markdownPerSampleMeanMs": 21.18,
+        "domPerSampleMeanMs": 1.41,
+        "markdownShareOfMarkdownPlusDomPct": 93.78,
+        "totalPerSampleP95MedianMs": 40,
+        "scanMs": [
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            11
+          ]
+        ],
+        "scrollDownDeltas": [
+          {
+            "samples": 21,
+            "markdownMs": 452,
+            "domMs": 32
+          },
+          {
+            "samples": 21,
+            "markdownMs": 499,
+            "domMs": 30
+          },
+          {
+            "samples": 27,
+            "markdownMs": 471,
+            "domMs": 33
+          }
+        ],
+        "scrollBackDeltas": [
+          {
+            "samples": 10,
+            "cacheHits": 0,
+            "markdownMs": 167,
+            "domMs": 12
+          },
+          {
+            "samples": 10,
+            "cacheHits": 0,
+            "markdownMs": 228,
+            "domMs": 20
+          },
+          {
+            "samples": 4,
+            "cacheHits": 0,
+            "markdownMs": 92,
+            "domMs": 6
+          }
+        ]
+      },
+      "mixed": {
+        "annotationsPerPdf": 320,
+        "samples": 163,
+        "cacheHits": 0,
+        "markdownPerSampleMeanMs": 9.04,
+        "domPerSampleMeanMs": 1.02,
+        "markdownShareOfMarkdownPlusDomPct": 89.88,
+        "totalPerSampleP95MedianMs": 32,
+        "scanMs": [
+          [
+            42
+          ],
+          [
+            62
+          ],
+          [
+            31
+          ]
+        ],
+        "scrollDownDeltas": [
+          {
+            "samples": 30,
+            "markdownMs": 261,
+            "domMs": 29
+          },
+          {
+            "samples": 25,
+            "markdownMs": 230,
+            "domMs": 25
+          },
+          {
+            "samples": 21,
+            "markdownMs": 216,
+            "domMs": 25
+          }
+        ],
+        "scrollBackDeltas": [
+          {
+            "samples": 28,
+            "cacheHits": 0,
+            "markdownMs": 199,
+            "domMs": 23
+          },
+          {
+            "samples": 18,
+            "cacheHits": 0,
+            "markdownMs": 121,
+            "domMs": 17
+          },
+          {
+            "samples": 23,
+            "cacheHits": 0,
+            "markdownMs": 196,
+            "domMs": 23
+          }
+        ]
+      },
+      "svg": {
+        "annotationsPerPdf": 40,
+        "samples": 108,
+        "cacheHits": 0,
+        "markdownPerSampleMeanMs": 19.89,
+        "domPerSampleMeanMs": 2.06,
+        "markdownShareOfMarkdownPlusDomPct": 90.59,
+        "totalPerSampleP95MedianMs": 42,
+        "scanMs": [
+          [
+            12
+          ],
+          [
+            13
+          ],
+          [
+            11
+          ]
+        ],
+        "scrollDownDeltas": [
+          {
+            "samples": 23,
+            "markdownMs": 357,
+            "domMs": 39
+          },
+          {
+            "samples": 21,
+            "markdownMs": 326,
+            "domMs": 38
+          },
+          {
+            "samples": 12,
+            "markdownMs": 291,
+            "domMs": 28
+          }
+        ],
+        "scrollBackDeltas": [
+          {
+            "samples": 10,
+            "cacheHits": 0,
+            "markdownMs": 221,
+            "domMs": 29
+          },
+          {
+            "samples": 11,
+            "cacheHits": 0,
+            "markdownMs": 221,
+            "domMs": 25
+          },
+          {
+            "samples": 13,
+            "cacheHits": 0,
+            "markdownMs": 202,
+            "domMs": 22
+          }
+        ],
+        "decodedDiagramPreviews": [
+          39,
+          38,
+          31
+        ]
+      },
+      "mermaid": {
+        "annotationsPerPdf": 40,
+        "samples": 108,
+        "cacheHits": 0,
+        "markdownPerSampleMeanMs": 13.4,
+        "domPerSampleMeanMs": 1.22,
+        "markdownShareOfMarkdownPlusDomPct": 91.64,
+        "totalPerSampleP95MedianMs": 28,
+        "scanMs": [
+          [
+            5
+          ],
+          [
+            10
+          ],
+          [
+            7
+          ]
+        ],
+        "scrollDownDeltas": [
+          {
+            "samples": 15,
+            "markdownMs": 214,
+            "domMs": 20
+          },
+          {
+            "samples": 21,
+            "markdownMs": 214,
+            "domMs": 20
+          },
+          {
+            "samples": 17,
+            "markdownMs": 235,
+            "domMs": 29
+          }
+        ],
+        "scrollBackDeltas": [
+          {
+            "samples": 15,
+            "cacheHits": 0,
+            "markdownMs": 182,
+            "domMs": 20
+          },
+          {
+            "samples": 10,
+            "cacheHits": 0,
+            "markdownMs": 157,
+            "domMs": 12
+          },
+          {
+            "samples": 12,
+            "cacheHits": 0,
+            "markdownMs": 118,
+            "domMs": 10
+          }
+        ],
+        "decodedDiagramPreviews": [
+          36,
+          37,
+          35
+        ]
+      }
+    },
+    "components": {
+      "plain": {
+        "samples": 80,
+        "stages": {
+          "normalize": {
+            "meanMs": 0.02735875000435044,
+            "p50Ms": 0.023999999975785613,
+            "p95Ms": 0.05099999997764826
+          },
+          "generation": {
+            "meanMs": 0.20675000000046567,
+            "p50Ms": 0.18969999998807907,
+            "p95Ms": 0.3413999999756925
+          },
+          "htmlSanitize": {
+            "meanMs": 0.46950000000360886,
+            "p50Ms": 0.4061000000219792,
+            "p95Ms": 0.8108000000356697
+          },
+          "total": {
+            "meanMs": 0.7147187500013388,
+            "p50Ms": 0.6253000000142492,
+            "p95Ms": 1.182500000053551
+          }
+        }
+      },
+      "math": {
+        "samples": 80,
+        "stages": {
+          "normalize": {
+            "meanMs": 0.049665000003005846,
+            "p50Ms": 0.04119999997783452,
+            "p95Ms": 0.0921000000089407
+          },
+          "katex": {
+            "meanMs": 1.5658137500096927,
+            "p50Ms": 1.4824999999254942,
+            "p95Ms": 2.6635000000242144
+          },
+          "generation": {
+            "meanMs": 1.8164962499969988,
+            "p50Ms": 1.7560999999404885,
+            "p95Ms": 3.093499999959022
+          },
+          "htmlSanitize": {
+            "meanMs": 4.886418750003941,
+            "p50Ms": 4.5107999999891035,
+            "p95Ms": 7.633299999986775
+          },
+          "total": {
+            "meanMs": 6.765623750004306,
+            "p50Ms": 6.017299999948591,
+            "p95Ms": 9.898800000082701
+          }
+        }
+      },
+      "svg": {
+        "samples": 80,
+        "stages": {
+          "normalize": {
+            "meanMs": 0.24434499999406398,
+            "p50Ms": 0.23690000001806766,
+            "p95Ms": 0.3606000000727363
+          },
+          "svg": {
+            "meanMs": 5.495839999998862,
+            "p50Ms": 5.293100000009872,
+            "p95Ms": 8.11219999997411
+          },
+          "generation": {
+            "meanMs": 5.781916249997448,
+            "p50Ms": 5.5588999999454245,
+            "p95Ms": 8.414800000027753
+          },
+          "htmlSanitize": {
+            "meanMs": 1.1903037499985658,
+            "p50Ms": 1.070400000025984,
+            "p95Ms": 2.4465999999665655
+          },
+          "total": {
+            "meanMs": 7.2320700000018405,
+            "p50Ms": 6.834799999953248,
+            "p95Ms": 10.192799999960698
+          }
+        }
+      },
+      "mermaid": {
+        "samples": 80,
+        "stages": {
+          "normalize": {
+            "meanMs": 0.04583500000444474,
+            "p50Ms": 0.04149999999208376,
+            "p95Ms": 0.07560000004014
+          },
+          "svg": {
+            "meanMs": 2.4045674999979383,
+            "p50Ms": 2.1186999999918044,
+            "p95Ms": 4.140200000023469
+          },
+          "mermaid": {
+            "meanMs": 4.296429999995598,
+            "p50Ms": 4.09619999997085,
+            "p95Ms": 6.533900000038557
+          },
+          "generation": {
+            "meanMs": 4.430398750011227,
+            "p50Ms": 4.225700000009965,
+            "p95Ms": 6.720100000035018
+          },
+          "htmlSanitize": {
+            "meanMs": 0.713183749999007,
+            "p50Ms": 0.6477000000304542,
+            "p95Ms": 1.1412000000127591
+          },
+          "total": {
+            "meanMs": 5.20194125000271,
+            "p50Ms": 4.897400000016205,
+            "p95Ms": 7.866099999984726
+          }
+        }
+      }
+    }
+  },
+  "realPdfSidebar": {
+    "toolVersion": "0.16.4",
+    "zoteroVersion": "10.0.10",
+    "checkout": "a08e56d",
+    "fixture": {
+      "pdfBytes": 84099141,
+      "realAnnotations": 423,
+      "withComments": 413,
+      "notes": 28,
+      "cropAnnotations": 395,
+      "commentsWithMathLikeDelimiters": 388
+    },
+    "method": [
+      "A copied real attachment, original annotation comments and 395 pre-existing image crops in the same isolated benchmark profile.",
+      "Same settings and measurement harness as the 320-annotation synthetic control, with native image readiness counted on the real attachment.",
+      "Median of three trials per real A/B condition. A separate diagnostic pass had three runs.",
+      "Startup timestamps are frame opportunities for the sidebar with the PDF already warmed. The PDF body is outside the timing.",
+      "Each scrolling pass performs 12 jumps. The A/B scroll measurements run with performance logging off."
+    ],
+    "realPdf": {
+      "native": {
+        "trials": 3,
+        "nativeRowsFrameMedianMs": 4125.001099999994,
+        "firstMarkdownPreviewFrameMedianMs": null,
+        "rowsFrameToMarkdownPreviewFrameMedianMs": null,
+        "scrollDownFrameP95MedianMs": 200.01999999999953,
+        "scrollBackFrameP95MedianMs": 16.68000000000029,
+        "runs": [
+          {
+            "label": "startup-1",
+            "nativeRowsFrameMs": 3877.7874000000156,
+            "firstMarkdownPreviewFrameMs": null,
+            "nativeCrops": 395,
+            "scrollDown": {
+              "count": 48,
+              "p95Ms": 100,
+              "maxMs": 133.33999999999924,
+              "over33Ms": 16
+            },
+            "scrollBack": {
+              "count": 62,
+              "p95Ms": 16.68000000000029,
+              "maxMs": 170.1199999999999,
+              "over33Ms": 3
+            }
+          },
+          {
+            "label": "startup-2",
+            "nativeRowsFrameMs": 5823.180400000012,
+            "firstMarkdownPreviewFrameMs": null,
+            "nativeCrops": 395,
+            "scrollDown": {
+              "count": 27,
+              "p95Ms": 316.6399999999994,
+              "maxMs": 500.0000000000009,
+              "over33Ms": 17
+            },
+            "scrollBack": {
+              "count": 62,
+              "p95Ms": 100,
+              "maxMs": 133.29999999999927,
+              "over33Ms": 6
+            }
+          },
+          {
+            "label": "startup-3",
+            "nativeRowsFrameMs": 4125.001099999994,
+            "firstMarkdownPreviewFrameMs": null,
+            "nativeCrops": 395,
+            "scrollDown": {
+              "count": 37,
+              "p95Ms": 200.01999999999953,
+              "maxMs": 366.53999999999996,
+              "over33Ms": 15
+            },
+            "scrollBack": {
+              "count": 80,
+              "p95Ms": 16.68000000000029,
+              "maxMs": 116.65999999999985,
+              "over33Ms": 1
+            }
+          }
+        ]
+      },
+      "rendered": {
+        "trials": 3,
+        "nativeRowsFrameMedianMs": 3945.2072000000044,
+        "firstMarkdownPreviewFrameMedianMs": 6220.724600000016,
+        "rowsFrameToMarkdownPreviewFrameMedianMs": 2123,
+        "scrollDownFrameP95MedianMs": 278.5,
+        "scrollBackFrameP95MedianMs": 266.6600000000017,
+        "runs": [
+          {
+            "label": "startup-1",
+            "nativeRowsFrameMs": 3945.2072000000044,
+            "firstMarkdownPreviewFrameMs": 5835.207200000004,
+            "nativeCrops": 395,
+            "scrollDown": {
+              "count": 34,
+              "p95Ms": 278.5,
+              "maxMs": 383.27999999999884,
+              "over33Ms": 21
+            },
+            "scrollBack": {
+              "count": 32,
+              "p95Ms": 266.6399999999994,
+              "maxMs": 283.3600000000006,
+              "over33Ms": 20
+            }
+          },
+          {
+            "label": "startup-2",
+            "nativeRowsFrameMs": 3064.6663000000117,
+            "firstMarkdownPreviewFrameMs": 6730.666300000012,
+            "nativeCrops": 395,
+            "scrollDown": {
+              "count": 39,
+              "p95Ms": 349.9800000000014,
+              "maxMs": 383.3600000000006,
+              "over33Ms": 22
+            },
+            "scrollBack": {
+              "count": 32,
+              "p95Ms": 683.1999999999989,
+              "maxMs": 799.9799999999996,
+              "over33Ms": 23
+            }
+          },
+          {
+            "label": "startup-3",
+            "nativeRowsFrameMs": 4097.724600000016,
+            "firstMarkdownPreviewFrameMs": 6220.724600000016,
+            "nativeCrops": 395,
+            "scrollDown": {
+              "count": 35,
+              "p95Ms": 183.36000000000058,
+              "maxMs": 500,
+              "over33Ms": 24
+            },
+            "scrollBack": {
+              "count": 27,
+              "p95Ms": 266.6600000000017,
+              "maxMs": 516.6200000000008,
+              "over33Ms": 22
+            }
+          }
+        ]
+      },
+      "diagnostic": {
+        "samples": 38,
+        "cached": 0,
+        "markdownMs": 4031,
+        "domMs": 185,
+        "conversionPlusSanitizingMeanMs": 106.07894736842105,
+        "domWritesMeanMs": 4.868421052631579,
+        "conversionShareOfConversionPlusDom": 0.9561195445920304,
+        "p95PerAnnotationMedianMs": 310,
+        "scanMs": [
+          [
+            188
+          ],
+          [
+            194
+          ],
+          [
+            118
+          ]
+        ],
+        "renderOperationsByRunAndPhase": [
+          {
+            "open": 3,
+            "scrollDown": 3,
+            "scrollBack": 7
+          },
+          {
+            "open": 4,
+            "scrollDown": 3,
+            "scrollBack": 6
+          },
+          {
+            "open": 4,
+            "scrollDown": 4,
+            "scrollBack": 4
+          }
+        ]
+      }
+    },
+    "syntheticPdf": {
+      "previousThreeRuns": {
+        "native": {
+          "runs": [
+            {
+              "tag": "startup-1",
+              "nativeRowsFrameMs": 1489.6,
+              "markdownPreviewFrameMs": null,
+              "scrollDown": {
+                "count": 81,
+                "p95Ms": 16.68000000000029,
+                "maxMs": 16.68000000000029,
+                "over33Ms": 0
+              },
+              "scrollBack": {
+                "count": 80,
+                "p95Ms": 16.68000000000029,
+                "maxMs": 16.68000000000029,
+                "over33Ms": 0
+              }
+            },
+            {
+              "tag": "startup-2",
+              "nativeRowsFrameMs": 2096.58,
+              "markdownPreviewFrameMs": null,
+              "scrollDown": {
+                "count": 68,
+                "p95Ms": 50,
+                "maxMs": 50,
+                "over33Ms": 6
+              },
+              "scrollBack": {
+                "count": 74,
+                "p95Ms": 16.68000000000029,
+                "maxMs": 16.68000000000029,
+                "over33Ms": 0
+              }
+            },
+            {
+              "tag": "startup-3",
+              "nativeRowsFrameMs": 1506.55,
+              "markdownPreviewFrameMs": null,
+              "scrollDown": {
+                "count": 81,
+                "p95Ms": 16.68000000000029,
+                "maxMs": 16.68000000000029,
+                "over33Ms": 0
+              },
+              "scrollBack": {
+                "count": 80,
+                "p95Ms": 16.68000000000029,
+                "maxMs": 16.68000000000029,
+                "over33Ms": 0
+              }
+            }
+          ],
+          "nativeRowsFrameMedianMs": 1506.55,
+          "markdownPreviewFrameMedianMs": null,
+          "rowsFrameToPreviewFrameMedianMs": null,
+          "scrollDownFrameP95MedianMs": 16.68,
+          "scrollBackFrameP95MedianMs": 16.68,
+          "scrollDownFrameMaxMedianMs": 16.68,
+          "scrollBackFrameMaxMedianMs": 16.68
+        },
+        "rendered": {
+          "runs": [
+            {
+              "tag": "startup-1",
+              "nativeRowsFrameMs": 1597.37,
+              "markdownPreviewFrameMs": 1901.37,
+              "scrollDown": {
+                "count": 70,
+                "p95Ms": 50,
+                "maxMs": 83.34000000000015,
+                "over33Ms": 7
+              },
+              "scrollBack": {
+                "count": 69,
+                "p95Ms": 50,
+                "maxMs": 50,
+                "over33Ms": 5
+              }
+            },
+            {
+              "tag": "startup-2",
+              "nativeRowsFrameMs": 1590.08,
+              "markdownPreviewFrameMs": 2126.08,
+              "scrollDown": {
+                "count": 72,
+                "p95Ms": 33.340000000000146,
+                "maxMs": 50,
+                "over33Ms": 1
+              },
+              "scrollBack": {
+                "count": 72,
+                "p95Ms": 33.340000000000146,
+                "maxMs": 50,
+                "over33Ms": 3
+              }
+            },
+            {
+              "tag": "startup-3",
+              "nativeRowsFrameMs": 1763.96,
+              "markdownPreviewFrameMs": 2077.96,
+              "scrollDown": {
+                "count": 68,
+                "p95Ms": 50,
+                "maxMs": 50,
+                "over33Ms": 4
+              },
+              "scrollBack": {
+                "count": 71,
+                "p95Ms": 33.340000000000146,
+                "maxMs": 50,
+                "over33Ms": 3
+              }
+            }
+          ],
+          "nativeRowsFrameMedianMs": 1597.37,
+          "markdownPreviewFrameMedianMs": 2077.96,
+          "rowsFrameToPreviewFrameMedianMs": 314,
+          "scrollDownFrameP95MedianMs": 50,
+          "scrollBackFrameP95MedianMs": 33.34,
+          "scrollDownFrameMaxMedianMs": 50,
+          "scrollBackFrameMaxMedianMs": 50
+        },
+        "diagnostic": {
+          "annotationsPerPdf": 320,
+          "samples": 163,
+          "cacheHits": 0,
+          "markdownPerSampleMeanMs": 9.04,
+          "domPerSampleMeanMs": 1.02,
+          "markdownShareOfMarkdownPlusDomPct": 89.88,
+          "totalPerSampleP95MedianMs": 32,
+          "scanMs": [
+            [
+              42
+            ],
+            [
+              62
+            ],
+            [
+              31
+            ]
+          ],
+          "scrollDownDeltas": [
+            {
+              "samples": 30,
+              "markdownMs": 261,
+              "domMs": 29
+            },
+            {
+              "samples": 25,
+              "markdownMs": 230,
+              "domMs": 25
+            },
+            {
+              "samples": 21,
+              "markdownMs": 216,
+              "domMs": 25
+            }
+          ],
+          "scrollBackDeltas": [
+            {
+              "samples": 28,
+              "cacheHits": 0,
+              "markdownMs": 199,
+              "domMs": 23
+            },
+            {
+              "samples": 18,
+              "cacheHits": 0,
+              "markdownMs": 121,
+              "domMs": 17
+            },
+            {
+              "samples": 23,
+              "cacheHits": 0,
+              "markdownMs": 196,
+              "domMs": 23
+            }
+          ]
+        }
+      },
+      "sameSessionSpotCheck": {
+        "native": {
+          "trials": 1,
+          "nativeRowsFrameMedianMs": 1871.779800000004,
+          "firstMarkdownPreviewFrameMedianMs": null,
+          "rowsFrameToMarkdownPreviewFrameMedianMs": null,
+          "scrollDownFrameP95MedianMs": 16.68000000000029,
+          "scrollBackFrameP95MedianMs": 16.68000000000029,
+          "runs": [
+            {
+              "label": "recheck",
+              "nativeRowsFrameMs": 1871.779800000004,
+              "firstMarkdownPreviewFrameMs": null,
+              "scrollDown": {
+                "count": 80,
+                "p95Ms": 16.68000000000029,
+                "maxMs": 33.23999999999978,
+                "over33Ms": 0
+              },
+              "scrollBack": {
+                "count": 81,
+                "p95Ms": 16.68000000000029,
+                "maxMs": 16.68000000000029,
+                "over33Ms": 0
+              }
+            }
+          ]
+        },
+        "rendered": {
+          "trials": 1,
+          "nativeRowsFrameMedianMs": 1464.5688999999984,
+          "firstMarkdownPreviewFrameMedianMs": 2228.5688999999984,
+          "rowsFrameToMarkdownPreviewFrameMedianMs": 764,
+          "scrollDownFrameP95MedianMs": 50.01999999999998,
+          "scrollBackFrameP95MedianMs": 50,
+          "runs": [
+            {
+              "label": "recheck",
+              "nativeRowsFrameMs": 1464.5688999999984,
+              "firstMarkdownPreviewFrameMs": 2228.5688999999984,
+              "scrollDown": {
+                "count": 63,
+                "p95Ms": 50.01999999999998,
+                "maxMs": 66.67999999999984,
+                "over33Ms": 8
+              },
+              "scrollBack": {
+                "count": 69,
+                "p95Ms": 50,
+                "maxMs": 50,
+                "over33Ms": 5
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "realRendererStageBreakdown": {
+    "zoteroVersion": "10.0.10",
+    "wasmValue": 42,
+    "comments": 32,
+    "sampling": "one comment per source-length quantile",
+    "environment": "isolated Zotero Gecko main window, renderer only without mounting previews",
+    "runs": {
+      "htmlAndMathml": [
+        {
+          "total": 969.2357999999949,
+          "characters": 1650789,
+          "mathElements": 966,
+          "mathErrors": 0,
+          "normalize": 11.371300000013434,
+          "generation": 322.0025000000023,
+          "htmlSanitize": 635.0510999999606,
+          "katex": 256.01120000010997
+        },
+        {
+          "total": 1061.4755999999907,
+          "characters": 1650789,
+          "mathElements": 966,
+          "mathErrors": 0,
+          "normalize": 6.755000000011933,
+          "generation": 243.2057999999961,
+          "htmlSanitize": 810.9059999999808,
+          "katex": 204.06909999995696
+        },
+        {
+          "total": 913.0770000000412,
+          "characters": 1650789,
+          "mathElements": 966,
+          "mathErrors": 0,
+          "normalize": 5.769900000035705,
+          "generation": 219.46590000001743,
+          "htmlSanitize": 687.3569999999818,
+          "katex": 182.71210000007704
+        }
+      ],
+      "mathml": [
+        {
+          "total": 379.6195999999982,
+          "characters": 456094,
+          "mathElements": 966,
+          "mathErrors": 0,
+          "normalize": 6.194100000029721,
+          "generation": 112.9710999999952,
+          "htmlSanitize": 257.0988000000143,
+          "katex": 79.73530000015307
+        },
+        {
+          "total": 597.2099000000235,
+          "characters": 456094,
+          "mathElements": 966,
+          "mathErrors": 0,
+          "normalize": 9.425499999997555,
+          "generation": 167.66450000002806,
+          "htmlSanitize": 414.72599999998056,
+          "katex": 123.67519999994693
+        },
+        {
+          "total": 489.6510000000271,
+          "characters": 456094,
+          "mathElements": 966,
+          "mathErrors": 0,
+          "normalize": 8.037400000022899,
+          "generation": 123.93139999997948,
+          "htmlSanitize": 353.1962999999887,
+          "katex": 88.40429999996559
+        }
+      ]
+    },
+    "medians": {
+      "htmlAndMathml": {
+        "total": 969.2357999999949,
+        "characters": 1650789,
+        "mathElements": 966,
+        "mathErrors": 0,
+        "normalize": 6.755000000011933,
+        "generation": 243.2057999999961,
+        "htmlSanitize": 687.3569999999818,
+        "katex": 204.06909999995696
+      },
+      "mathml": {
+        "total": 489.6510000000271,
+        "characters": 456094,
+        "mathElements": 966,
+        "mathErrors": 0,
+        "normalize": 8.037400000022899,
+        "generation": 123.93139999997948,
+        "htmlSanitize": 353.1962999999887,
+        "katex": 88.40429999996559
+      }
+    }
+  },
+  "mathmlAndJavaScriptWorker": {
+    "zoteroVersion": "10.0.10",
+    "pluginVersion": "0.16.4",
+    "readerAB": {
+      "realPdfAnnotations": 423,
+      "trialsPerMode": 3,
+      "method": "Warmed PDF, freshly reopened Reader, 12 jumps each direction. Frame timings with diagnostics off.",
+      "outputs": {
+        "htmlAndMathml": {
+          "trials": [
+            {
+              "tag": "paired-1",
+              "sidebarRowsFrameMs": 4055.94,
+              "firstMarkdownFrameMs": 5957.94,
+              "sidebarFrameToMarkdownFrameMs": 1902,
+              "scrollDownFrameP95Ms": 283.32,
+              "scrollBackFrameP95Ms": 150,
+              "mathElements": 121,
+              "visualKatexElements": 121
+            },
+            {
+              "tag": "paired-2",
+              "sidebarRowsFrameMs": 5041.42,
+              "firstMarkdownFrameMs": 6643.42,
+              "sidebarFrameToMarkdownFrameMs": 1602,
+              "scrollDownFrameP95Ms": 283.3,
+              "scrollBackFrameP95Ms": 216.62,
+              "mathElements": 52,
+              "visualKatexElements": 52
+            },
+            {
+              "tag": "paired-3",
+              "sidebarRowsFrameMs": 3289.7,
+              "firstMarkdownFrameMs": 6987.7,
+              "sidebarFrameToMarkdownFrameMs": 3698,
+              "scrollDownFrameP95Ms": 216.64,
+              "scrollBackFrameP95Ms": 283.32,
+              "mathElements": 121,
+              "visualKatexElements": 121
+            }
+          ],
+          "firstMarkdownFrameMedianMs": 6643.42,
+          "sidebarRowsFrameMedianMs": 4055.94,
+          "sidebarFrameToMarkdownFrameMedianMs": 1902,
+          "scrollDownFrameP95MedianMs": 283.3,
+          "scrollBackFrameP95MedianMs": 216.62,
+          "oneDiagnosticRun": {
+            "size": 12,
+            "renderP95Ms": 394,
+            "conversionMs": 1298,
+            "domMs": 59
+          }
+        },
+        "mathml": {
+          "trials": [
+            {
+              "tag": "paired-1",
+              "sidebarRowsFrameMs": 5086.53,
+              "firstMarkdownFrameMs": 6824.53,
+              "sidebarFrameToMarkdownFrameMs": 1738,
+              "scrollDownFrameP95Ms": 116.62,
+              "scrollBackFrameP95Ms": 266.64,
+              "mathElements": 161,
+              "visualKatexElements": 0
+            },
+            {
+              "tag": "paired-2",
+              "sidebarRowsFrameMs": 4619.15,
+              "firstMarkdownFrameMs": 6511.15,
+              "sidebarFrameToMarkdownFrameMs": 1892,
+              "scrollDownFrameP95Ms": 166.66,
+              "scrollBackFrameP95Ms": 166.66,
+              "mathElements": 121,
+              "visualKatexElements": 0
+            },
+            {
+              "tag": "paired-3",
+              "sidebarRowsFrameMs": 4452.65,
+              "firstMarkdownFrameMs": 6470.65,
+              "sidebarFrameToMarkdownFrameMs": 2018,
+              "scrollDownFrameP95Ms": 166.68,
+              "scrollBackFrameP95Ms": 166.62,
+              "mathElements": 121,
+              "visualKatexElements": 0
+            }
+          ],
+          "firstMarkdownFrameMedianMs": 6511.15,
+          "sidebarRowsFrameMedianMs": 4619.15,
+          "sidebarFrameToMarkdownFrameMedianMs": 1892,
+          "scrollDownFrameP95MedianMs": 166.66,
+          "scrollBackFrameP95MedianMs": 166.66,
+          "oneDiagnosticRun": {
+            "size": 11,
+            "renderP95Ms": 178,
+            "conversionMs": 567,
+            "domMs": 37
+          }
+        }
+      }
+    },
+    "workerProbe": {
+      "runtime": "Reader",
+      "startupMs": 205.14,
+      "comments": 32,
+      "notes": "Markdown and math string generation, browser DOM sanitization and message transport. No live preview scheduling, mounting, layout or paint.",
+      "batchSize": 4,
+      "trialsPerCondition": 3,
+      "outputs": {
+        "htmlAndMathml": {
+          "sameSanitizedOutput": true,
+          "mainThreadMs": [
+            2109.06,
+            1768.65
+          ],
+          "longestMainThreadBatchMs": [
+            630.45,
+            414.19
+          ],
+          "elapsedMs": [
+            2207.4,
+            2436.73
+          ],
+          "workerGenerationMs": 344,
+          "workerSanitizationOnMainMs": 1768.65,
+          "messageAndSchedulingRemainderMs": 160.45
+        },
+        "mathml": {
+          "sameSanitizedOutput": true,
+          "mainThreadMs": [
+            792.36,
+            707.86
+          ],
+          "longestMainThreadBatchMs": [
+            185.21,
+            160.99
+          ],
+          "elapsedMs": [
+            1019.63,
+            939.32
+          ],
+          "workerGenerationMs": 207,
+          "workerSanitizationOnMainMs": 707.86,
+          "messageAndSchedulingRemainderMs": 101.22
+        }
+      }
+    }
+  },
+  "javascriptWorkerTrials": {
+    "comments": 32,
+    "trialsPerCondition": 3,
+    "batchSize": 4,
+    "startupMs": 205.1408999999985,
+    "context": "Reader",
+    "failures": [],
+    "notes": "Markdown and math string generation, browser DOM sanitization and message transport. No live preview scheduling, mounting, layout or paint.",
+    "runs": {
+      "htmlAndMathml": [
+        {
+          "method": "main",
+          "generationMs": 214.4703000000154,
+          "sanitizerMs": 1894.5944000000018,
+          "bridgeRemainderMs": 0,
+          "mainThreadMs": 2109.064700000017,
+          "totalMs": 2207.3989000000292,
+          "mainBatchMaxMs": 699.8250999999873,
+          "matches": 32
+        },
+        {
+          "method": "worker",
+          "generationMs": 356,
+          "sanitizerMs": 1768.6531999999424,
+          "bridgeRemainderMs": 160.4497000000265,
+          "mainThreadMs": 1768.6531999999424,
+          "totalMs": 2436.7302999999956,
+          "mainBatchMaxMs": 506.05199999996694,
+          "matches": 32
+        },
+        {
+          "method": "worker",
+          "generationMs": 211,
+          "sanitizerMs": 1876.6976999999315,
+          "bridgeRemainderMs": 29.82019999998738,
+          "mainThreadMs": 1876.6976999999315,
+          "totalMs": 2125.5081000000064,
+          "mainBatchMaxMs": 412.7356999999902,
+          "matches": 32
+        },
+        {
+          "method": "main",
+          "generationMs": 337.8854000000574,
+          "sanitizerMs": 1817.7177000000665,
+          "bridgeRemainderMs": 0,
+          "mainThreadMs": 2155.603100000124,
+          "totalMs": 2233.265700000018,
+          "mainBatchMaxMs": 520.2152000000351,
+          "matches": 32
+        },
+        {
+          "method": "main",
+          "generationMs": 197.5158999999403,
+          "sanitizerMs": 1740.2047999999777,
+          "bridgeRemainderMs": 0,
+          "mainThreadMs": 1937.720699999918,
+          "totalMs": 2032.1485000000102,
+          "mainBatchMaxMs": 630.4513999999617,
+          "matches": 32
+        },
+        {
+          "method": "worker",
+          "generationMs": 344,
+          "sanitizerMs": 1648.4975000000268,
+          "bridgeRemainderMs": 309.34880000003614,
+          "mainThreadMs": 1648.4975000000268,
+          "totalMs": 2584.2377999999735,
+          "mainBatchMaxMs": 414.19370000000345,
+          "matches": 32
+        }
+      ],
+      "mathml": [
+        {
+          "method": "main",
+          "generationMs": 74.69479999996838,
+          "sanitizerMs": 587.4928000000364,
+          "bridgeRemainderMs": 0,
+          "mainThreadMs": 662.1876000000047,
+          "totalMs": 734.4310000000114,
+          "mainBatchMaxMs": 185.21489999999176,
+          "matches": 32
+        },
+        {
+          "method": "worker",
+          "generationMs": 76,
+          "sanitizerMs": 603.7198999999382,
+          "bridgeRemainderMs": 101.2210999999952,
+          "mainThreadMs": 603.7198999999382,
+          "totalMs": 782.6442999999854,
+          "mainBatchMaxMs": 155.27049999998417,
+          "matches": 32
+        },
+        {
+          "method": "worker",
+          "generationMs": 243,
+          "sanitizerMs": 1038.8155000000843,
+          "bridgeRemainderMs": 527.141500000027,
+          "mainThreadMs": 1038.8155000000843,
+          "totalMs": 1849.3132000000041,
+          "mainBatchMaxMs": 257.127999999997,
+          "matches": 32
+        },
+        {
+          "method": "main",
+          "generationMs": 97.95680000001448,
+          "sanitizerMs": 694.3987999999663,
+          "bridgeRemainderMs": 0,
+          "mainThreadMs": 792.3555999999808,
+          "totalMs": 1587.9070000000065,
+          "mainBatchMaxMs": 171.63949999996112,
+          "matches": 32
+        },
+        {
+          "method": "main",
+          "generationMs": 107.10740000000806,
+          "sanitizerMs": 798.0109999999986,
+          "bridgeRemainderMs": 0,
+          "mainThreadMs": 905.1184000000067,
+          "totalMs": 1019.6319999999832,
+          "mainBatchMaxMs": 270.5047000000195,
+          "matches": 32
+        },
+        {
+          "method": "worker",
+          "generationMs": 207,
+          "sanitizerMs": 707.8637000000163,
+          "bridgeRemainderMs": 20.128499999991618,
+          "mainThreadMs": 707.8637000000163,
+          "totalMs": 939.3217000000004,
+          "mainBatchMaxMs": 160.98680000001332,
+          "matches": 32
+        }
+      ]
+    },
+    "medians": {
+      "htmlAndMathml": {
+        "main": {
+          "generationMs": 214.4703000000154,
+          "sanitizerMs": 1817.7177000000665,
+          "bridgeRemainderMs": 0,
+          "mainThreadMs": 2109.064700000017,
+          "totalMs": 2207.3989000000292,
+          "mainBatchMaxMs": 630.4513999999617,
+          "matches": 32
+        },
+        "worker": {
+          "generationMs": 344,
+          "sanitizerMs": 1768.6531999999424,
+          "bridgeRemainderMs": 160.4497000000265,
+          "mainThreadMs": 1768.6531999999424,
+          "totalMs": 2436.7302999999956,
+          "mainBatchMaxMs": 414.19370000000345,
+          "matches": 32
+        }
+      },
+      "mathml": {
+        "main": {
+          "generationMs": 97.95680000001448,
+          "sanitizerMs": 694.3987999999663,
+          "bridgeRemainderMs": 0,
+          "mainThreadMs": 792.3555999999808,
+          "totalMs": 1019.6319999999832,
+          "mainBatchMaxMs": 185.21489999999176,
+          "matches": 32
+        },
+        "worker": {
+          "generationMs": 207,
+          "sanitizerMs": 707.8637000000163,
+          "bridgeRemainderMs": 101.2210999999952,
+          "mainThreadMs": 707.8637000000163,
+          "totalMs": 939.3217000000004,
+          "mainBatchMaxMs": 160.98680000001332,
+          "matches": 32
+        }
+      }
+    }
+  },
+  "rustWorkerTrials": {
+    "zoteroVersion": "10.0.10",
+    "pluginVersion": "0.16.4",
+    "comments": 32,
+    "formulas": 966,
+    "batchSize": 4,
+    "wasmFileBytes": {
+      "katex-rs": 847707,
+      "math-core": 298372
+    },
+    "context": "Zotero Reader Worker, 3 warmed trials per case in interleaved order. Gecko DOMPurify on main. No mounting or layout timed.",
+    "resourceNote": "CPU sums the process tree reported by Gecko. Private resident memory is sampled around batches, is shared with other Zotero activity, and is not isolated worker memory. Linear Wasm memory is the buffer capacity.",
+    "medians": {
+      "javascript/htmlAndMathml": {
+        "startupMs": 296.81889999998384,
+        "generationMs": 377,
+        "sanitizerMs": 2347.579000000085,
+        "transportAndSchedulingMs": 7.775400000042282,
+        "attempted": 966,
+        "fallback": 0,
+        "linearMemoryBytes": 0,
+        "elapsedMs": 2989.6945000000123,
+        "processCpuMs": 3263.3077579999954,
+        "sampledPrivateResidentChangeBytes": 85164032,
+        "math": 966,
+        "errors": 0,
+        "characters": 1650789,
+        "exactCommentMatches": 32
+      },
+      "katex-rs/htmlAndMathml": {
+        "startupMs": 394.5168999999878,
+        "generationMs": 322,
+        "sanitizerMs": 2128.989100000006,
+        "transportAndSchedulingMs": 7.1646999999939,
+        "attempted": 966,
+        "fallback": 0,
+        "linearMemoryBytes": 1835008,
+        "elapsedMs": 2854.829999999987,
+        "processCpuMs": 2936.3497849999985,
+        "sampledPrivateResidentChangeBytes": 47067136,
+        "math": 966,
+        "errors": 0,
+        "characters": 1637010,
+        "exactCommentMatches": 2
+      },
+      "javascript/mathml": {
+        "startupMs": 302.08089999997173,
+        "generationMs": 190,
+        "sanitizerMs": 825.4746999999916,
+        "transportAndSchedulingMs": 120.04660000000149,
+        "attempted": 966,
+        "fallback": 0,
+        "linearMemoryBytes": 0,
+        "elapsedMs": 1414.0720000000147,
+        "processCpuMs": 1801.044794999998,
+        "sampledPrivateResidentChangeBytes": 47341568,
+        "math": 966,
+        "errors": 0,
+        "characters": 456094,
+        "exactCommentMatches": 32
+      },
+      "katex-rs/mathml": {
+        "startupMs": 293.33129999999073,
+        "generationMs": 181,
+        "sanitizerMs": 679.7380000000412,
+        "transportAndSchedulingMs": 4.622299999988172,
+        "attempted": 966,
+        "fallback": 0,
+        "linearMemoryBytes": 1572864,
+        "elapsedMs": 1112.7178999999887,
+        "processCpuMs": 1215.0170209999997,
+        "sampledPrivateResidentChangeBytes": -14909440,
+        "math": 966,
+        "errors": 0,
+        "characters": 477230,
+        "exactCommentMatches": 2
+      },
+      "math-core/mathml": {
+        "startupMs": 301.54080000001704,
+        "generationMs": 87,
+        "sanitizerMs": 631.0620000000636,
+        "transportAndSchedulingMs": 3.4266000000352506,
+        "attempted": 966,
+        "fallback": 1,
+        "linearMemoryBytes": 1245184,
+        "elapsedMs": 972.0688000000373,
+        "processCpuMs": 1041.200463000001,
+        "sampledPrivateResidentChangeBytes": 47087616,
+        "math": 966,
+        "errors": 0,
+        "characters": 393823,
+        "exactCommentMatches": 2
+      }
+    },
+    "runs": {
+      "javascript/htmlAndMathml": [
+        {
+          "startupMs": 200.85289999999804,
+          "generationMs": 293,
+          "sanitizerMs": 1957.8226999999606,
+          "transportAndSchedulingMs": 7.775400000042282,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 0,
+          "elapsedMs": 2506.489100000006,
+          "processCpuMs": 2706.075815000002,
+          "sampledPrivateResidentChangeBytes": 96538624,
+          "math": 966,
+          "errors": 0,
+          "characters": 1650789,
+          "exactCommentMatches": 32
+        },
+        {
+          "startupMs": 418.0164999999688,
+          "generationMs": 437,
+          "sanitizerMs": 2816.803499999951,
+          "transportAndSchedulingMs": 18.168300000048475,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 0,
+          "elapsedMs": 3552.5844000000216,
+          "processCpuMs": 3706.444564999998,
+          "sampledPrivateResidentChangeBytes": 85164032,
+          "math": 966,
+          "errors": 0,
+          "characters": 1650789,
+          "exactCommentMatches": 32
+        },
+        {
+          "startupMs": 296.81889999998384,
+          "generationMs": 377,
+          "sanitizerMs": 2347.579000000085,
+          "transportAndSchedulingMs": 6.399000000004889,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 0,
+          "elapsedMs": 2989.6945000000123,
+          "processCpuMs": 3263.3077579999954,
+          "sampledPrivateResidentChangeBytes": 74194944,
+          "math": 966,
+          "errors": 0,
+          "characters": 1650789,
+          "exactCommentMatches": 32
+        }
+      ],
+      "katex-rs/htmlAndMathml": [
+        {
+          "startupMs": 257.40380000000005,
+          "generationMs": 296,
+          "sanitizerMs": 2317.5119000000414,
+          "transportAndSchedulingMs": 35.21320000002743,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 1835008,
+          "elapsedMs": 2990.8586999999825,
+          "processCpuMs": 3359.706680000003,
+          "sampledPrivateResidentChangeBytes": 77217792,
+          "math": 966,
+          "errors": 0,
+          "characters": 1637010,
+          "exactCommentMatches": 2
+        },
+        {
+          "startupMs": 394.5168999999878,
+          "generationMs": 449,
+          "sanitizerMs": 2128.989100000006,
+          "transportAndSchedulingMs": 7.1646999999939,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 1835008,
+          "elapsedMs": 2854.829999999987,
+          "processCpuMs": 2936.3497849999985,
+          "sampledPrivateResidentChangeBytes": 11526144,
+          "math": 966,
+          "errors": 0,
+          "characters": 1637010,
+          "exactCommentMatches": 2
+        },
+        {
+          "startupMs": 479.358899999992,
+          "generationMs": 322,
+          "sanitizerMs": 2126.0785000000615,
+          "transportAndSchedulingMs": 5.860700000019278,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 1835008,
+          "elapsedMs": 2713.341000000015,
+          "processCpuMs": 2856.294442000006,
+          "sampledPrivateResidentChangeBytes": 47067136,
+          "math": 966,
+          "errors": 0,
+          "characters": 1637010,
+          "exactCommentMatches": 2
+        }
+      ],
+      "javascript/mathml": [
+        {
+          "startupMs": 234.44430000003194,
+          "generationMs": 156,
+          "sanitizerMs": 756.917300000001,
+          "transportAndSchedulingMs": 106.68639999997686,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 0,
+          "elapsedMs": 1282.4930999999924,
+          "processCpuMs": 1605.2537190000003,
+          "sampledPrivateResidentChangeBytes": 47341568,
+          "math": 966,
+          "errors": 0,
+          "characters": 456094,
+          "exactCommentMatches": 32
+        },
+        {
+          "startupMs": 302.08089999997173,
+          "generationMs": 190,
+          "sanitizerMs": 825.4746999999916,
+          "transportAndSchedulingMs": 120.04660000000149,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 0,
+          "elapsedMs": 1414.0720000000147,
+          "processCpuMs": 1801.044794999998,
+          "sampledPrivateResidentChangeBytes": 48177152,
+          "math": 966,
+          "errors": 0,
+          "characters": 456094,
+          "exactCommentMatches": 32
+        },
+        {
+          "startupMs": 466.2887000000046,
+          "generationMs": 304,
+          "sanitizerMs": 1077.9107000000658,
+          "transportAndSchedulingMs": 192.5789999999688,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 0,
+          "elapsedMs": 2001.060599999997,
+          "processCpuMs": 2463.750872000004,
+          "sampledPrivateResidentChangeBytes": 31555584,
+          "math": 966,
+          "errors": 0,
+          "characters": 456094,
+          "exactCommentMatches": 32
+        }
+      ],
+      "katex-rs/mathml": [
+        {
+          "startupMs": 422.1682000000146,
+          "generationMs": 181,
+          "sanitizerMs": 679.7380000000412,
+          "transportAndSchedulingMs": 4.622299999988172,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 1572864,
+          "elapsedMs": 1112.7178999999887,
+          "processCpuMs": 1215.0170209999997,
+          "sampledPrivateResidentChangeBytes": -46755840,
+          "math": 966,
+          "errors": 0,
+          "characters": 477230,
+          "exactCommentMatches": 2
+        },
+        {
+          "startupMs": 255.14960000000428,
+          "generationMs": 153,
+          "sanitizerMs": 635.4908999999752,
+          "transportAndSchedulingMs": 4.2171000000380445,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 1572864,
+          "elapsedMs": 1029.8668999999936,
+          "processCpuMs": 1119.3354719999988,
+          "sampledPrivateResidentChangeBytes": 49254400,
+          "math": 966,
+          "errors": 0,
+          "characters": 477230,
+          "exactCommentMatches": 2
+        },
+        {
+          "startupMs": 293.33129999999073,
+          "generationMs": 251,
+          "sanitizerMs": 1106.5775999999314,
+          "transportAndSchedulingMs": 6.074700000026496,
+          "attempted": 966,
+          "fallback": 0,
+          "linearMemoryBytes": 1572864,
+          "elapsedMs": 1644.7319000000134,
+          "processCpuMs": 1756.1359030000021,
+          "sampledPrivateResidentChangeBytes": -14909440,
+          "math": 966,
+          "errors": 0,
+          "characters": 477230,
+          "exactCommentMatches": 2
+        }
+      ],
+      "math-core/mathml": [
+        {
+          "startupMs": 244.77919999998994,
+          "generationMs": 69,
+          "sanitizerMs": 560.8515999999945,
+          "transportAndSchedulingMs": 3.4266000000352506,
+          "attempted": 966,
+          "fallback": 1,
+          "linearMemoryBytes": 1245184,
+          "elapsedMs": 864.9930999999924,
+          "processCpuMs": 912.0904310000005,
+          "sampledPrivateResidentChangeBytes": 47468544,
+          "math": 966,
+          "errors": 0,
+          "characters": 393823,
+          "exactCommentMatches": 2
+        },
+        {
+          "startupMs": 341.2538999999815,
+          "generationMs": 87,
+          "sanitizerMs": 631.0620000000636,
+          "transportAndSchedulingMs": 6.577499999926658,
+          "attempted": 966,
+          "fallback": 1,
+          "linearMemoryBytes": 1245184,
+          "elapsedMs": 972.0688000000373,
+          "processCpuMs": 1041.200463000001,
+          "sampledPrivateResidentChangeBytes": 43114496,
+          "math": 966,
+          "errors": 0,
+          "characters": 393823,
+          "exactCommentMatches": 2
+        },
+        {
+          "startupMs": 301.54080000001704,
+          "generationMs": 100,
+          "sanitizerMs": 710.7965000000258,
+          "transportAndSchedulingMs": 2.91559999997844,
+          "attempted": 966,
+          "fallback": 1,
+          "linearMemoryBytes": 1245184,
+          "elapsedMs": 1054.115300000005,
+          "processCpuMs": 1121.3479580000057,
+          "sampledPrivateResidentChangeBytes": 47087616,
+          "math": 966,
+          "errors": 0,
+          "characters": 393823,
+          "exactCommentMatches": 2
+        }
+      ]
+    }
+  },
+  "mathCoreFullPdfCoverage": {
+    "comments": 413,
+    "attempted": 13344,
+    "fallback": 21,
+    "affected": 15,
+    "math": 13344,
+    "errors": 0
+  },
+  "integratedMathCoreReader": {
+    "zoteroVersion": "10.0.10",
+    "experimentalPluginVersion": "0.16.4.2",
+    "basePluginVersion": "0.16.4",
+    "annotations": 423,
+    "pairs": 4,
+    "method": "Visible Zotero Reader. Native MathML in both arms. Four interleaved pairs, fresh Reader worker in each prototype run, 12 scroll jumps per direction. The control uses the existing synchronous path. Both use Gecko DOMPurify.",
+    "medians": {
+      "nativeRowsMs": {
+        "control": 3658.4,
+        "worker": 5020.32,
+        "pairedDelta": 2186.24,
+        "workerFasterPairs": 1
+      },
+      "firstPreviewMs": {
+        "control": 6631.9,
+        "worker": 8342.14,
+        "pairedDelta": 1704.47,
+        "workerFasterPairs": 0
+      },
+      "afterNativeRowsMs": {
+        "control": 3525.5,
+        "worker": 2497.5,
+        "pairedDelta": -476,
+        "workerFasterPairs": 2
+      },
+      "downP95Ms": {
+        "control": 241.65,
+        "worker": 166.67,
+        "pairedDelta": -99.98,
+        "workerFasterPairs": 3
+      },
+      "backP95Ms": {
+        "control": 133.34,
+        "worker": 183.33,
+        "pairedDelta": 6.35,
+        "workerFasterPairs": 2
+      }
+    },
+    "paired": [
+      {
+        "trial": "paired-1",
+        "nativeRowsMs": [
+          2568.18,
+          4995.14
+        ],
+        "firstPreviewMs": [
+          5960.18,
+          6939.14
+        ],
+        "afterNativeRowsMs": [
+          3392,
+          1944
+        ],
+        "downP95Ms": [
+          216.62,
+          116.68
+        ],
+        "backP95Ms": [
+          116.68,
+          166.68
+        ],
+        "readyViewportRows": {
+          "afterOpen": [
+            {
+              "visible": 5,
+              "withPreview": 5
+            },
+            {
+              "visible": 5,
+              "withPreview": 4
+            }
+          ],
+          "afterDown": [
+            {
+              "visible": 5,
+              "withPreview": 0
+            },
+            {
+              "visible": 5,
+              "withPreview": 0
+            }
+          ],
+          "afterBack": [
+            {
+              "visible": 5,
+              "withPreview": 5
+            },
+            {
+              "visible": 5,
+              "withPreview": 5
+            }
+          ]
+        },
+        "worker": {
+          "requested": 26,
+          "generated": 26,
+          "mounted": 9,
+          "fallback": 2,
+          "errors": 0,
+          "stale": 1,
+          "pendingPeak": 4
+        }
+      },
+      {
+        "trial": "paired-2",
+        "nativeRowsMs": [
+          2891.77,
+          5045.5
+        ],
+        "firstPreviewMs": [
+          6972.77,
+          7812.5
+        ],
+        "afterNativeRowsMs": [
+          4081,
+          2767
+        ],
+        "downP95Ms": [
+          266.68,
+          133.34
+        ],
+        "backP95Ms": [
+          516.62,
+          199.98
+        ],
+        "readyViewportRows": {
+          "afterOpen": [
+            {
+              "visible": 5,
+              "withPreview": 4
+            },
+            {
+              "visible": 5,
+              "withPreview": 4
+            }
+          ],
+          "afterDown": [
+            {
+              "visible": 5,
+              "withPreview": 1
+            },
+            {
+              "visible": 5,
+              "withPreview": 0
+            }
+          ],
+          "afterBack": [
+            {
+              "visible": 5,
+              "withPreview": 5
+            },
+            {
+              "visible": 5,
+              "withPreview": 5
+            }
+          ]
+        },
+        "worker": {
+          "requested": 12,
+          "generated": 12,
+          "mounted": 6,
+          "fallback": 0,
+          "errors": 0,
+          "stale": 2,
+          "pendingPeak": 4
+        }
+      },
+      {
+        "trial": "paired-3",
+        "nativeRowsMs": [
+          9457.2,
+          3658.18
+        ],
+        "firstPreviewMs": [
+          13116.2,
+          15546.18
+        ],
+        "afterNativeRowsMs": [
+          3659,
+          11888
+        ],
+        "downP95Ms": [
+          149.98,
+          466.68
+        ],
+        "backP95Ms": [
+          150,
+          349.98
+        ],
+        "readyViewportRows": {
+          "afterOpen": [
+            {
+              "visible": 5,
+              "withPreview": 3
+            },
+            {
+              "visible": 5,
+              "withPreview": 2
+            }
+          ],
+          "afterDown": [
+            {
+              "visible": 5,
+              "withPreview": 0
+            },
+            {
+              "visible": 5,
+              "withPreview": 0
+            }
+          ],
+          "afterBack": [
+            {
+              "visible": 5,
+              "withPreview": 5
+            },
+            {
+              "visible": 5,
+              "withPreview": 4
+            }
+          ]
+        },
+        "worker": {
+          "requested": 18,
+          "generated": 18,
+          "mounted": 5,
+          "fallback": 0,
+          "errors": 0,
+          "stale": 2,
+          "pendingPeak": 4
+        }
+      },
+      {
+        "trial": "paired-4",
+        "nativeRowsMs": [
+          4425.02,
+          6643.77
+        ],
+        "firstPreviewMs": [
+          6291.02,
+          8871.77
+        ],
+        "afterNativeRowsMs": [
+          1866,
+          2228
+        ],
+        "downP95Ms": [
+          300.02,
+          200
+        ],
+        "backP95Ms": [
+          99.96,
+          62.66
+        ],
+        "readyViewportRows": {
+          "afterOpen": [
+            {
+              "visible": 5,
+              "withPreview": 4
+            },
+            {
+              "visible": 5,
+              "withPreview": 5
+            }
+          ],
+          "afterDown": [
+            {
+              "visible": 5,
+              "withPreview": 1
+            },
+            {
+              "visible": 5,
+              "withPreview": 0
+            }
+          ],
+          "afterBack": [
+            {
+              "visible": 5,
+              "withPreview": 5
+            },
+            {
+              "visible": 5,
+              "withPreview": 5
+            }
+          ]
+        },
+        "worker": {
+          "requested": 40,
+          "generated": 40,
+          "mounted": 8,
+          "fallback": 2,
+          "errors": 0,
+          "stale": 2,
+          "pendingPeak": 4
+        }
+      }
+    ],
+    "workerCoverage": {
+      "requested": 96,
+      "generated": 96,
+      "mounted": 28,
+      "stale": 7,
+      "katexFallbacks": 4,
+      "errors": 0
+    },
+    "formulas": [
+      {
+        "label": "fractions",
+        "equalNormalizedText": true,
+        "control": {
+          "renderedText": "11+x2+ab",
+          "mathCount": 1,
+          "matrixRows": 0,
+          "matrixCells": 0,
+          "fractions": 3,
+          "width": 208,
+          "height": 41.18333435058594
+        },
+        "worker": {
+          "renderedText": "11+x2+ab",
+          "mathCount": 1,
+          "matrixRows": 0,
+          "matrixCells": 0,
+          "fractions": 3,
+          "width": 208,
+          "height": 41.18333435058594
+        }
+      },
+      {
+        "label": "matrix",
+        "equalNormalizedText": true,
+        "control": {
+          "renderedText": "(1x0−12y)",
+          "mathCount": 1,
+          "matrixRows": 2,
+          "matrixCells": 6,
+          "fractions": 0,
+          "width": 208,
+          "height": 33.16667175292969
+        },
+        "worker": {
+          "renderedText": "(1x0−12y)",
+          "mathCount": 1,
+          "matrixRows": 2,
+          "matrixCells": 6,
+          "fractions": 0,
+          "width": 208,
+          "height": 42.93333435058594
+        }
+      },
+      {
+        "label": "alignment",
+        "equalNormalizedText": true,
+        "control": {
+          "renderedText": "f(x)=x2+1f′(x)=2x",
+          "mathCount": 1,
+          "matrixRows": 2,
+          "matrixCells": 4,
+          "fractions": 0,
+          "width": 208,
+          "height": 39.21665954589844
+        },
+        "worker": {
+          "renderedText": "f(x)=x2+1f′(x)=2x",
+          "mathCount": 1,
+          "matrixRows": 2,
+          "matrixCells": 4,
+          "fractions": 0,
+          "width": 208,
+          "height": 48.09999084472656
+        }
+      },
+      {
+        "label": "macro",
+        "equalNormalizedText": true,
+        "control": {
+          "renderedText": "x∈Rn",
+          "mathCount": 1,
+          "matrixRows": 0,
+          "matrixCells": 0,
+          "fractions": 0,
+          "width": 208,
+          "height": 18.25
+        },
+        "worker": {
+          "renderedText": "x∈Rn",
+          "mathCount": 1,
+          "matrixRows": 0,
+          "matrixCells": 0,
+          "fractions": 0,
+          "width": 208,
+          "height": 18.25
+        }
+      },
+      {
+        "label": "integral",
+        "equalNormalizedText": true,
+        "control": {
+          "renderedText": "∫0∞e−x2dx=π2",
+          "mathCount": 1,
+          "matrixRows": 0,
+          "matrixCells": 0,
+          "fractions": 1,
+          "width": 208,
+          "height": 51.70001220703125
+        },
+        "worker": {
+          "renderedText": "∫0∞e−x2dx=π2",
+          "mathCount": 1,
+          "matrixRows": 0,
+          "matrixCells": 0,
+          "fractions": 1,
+          "width": 208,
+          "height": 51.70001220703125
+        }
+      },
+      {
+        "label": "scripts",
+        "equalNormalizedText": false,
+        "control": {
+          "renderedText": "∑i=1nxi2=∥x∥22",
+          "mathCount": 1,
+          "matrixRows": 0,
+          "matrixCells": 0,
+          "fractions": 0,
+          "width": 208,
+          "height": 47.01666259765625
+        },
+        "worker": {
+          "renderedText": "∑i=1nxi2=‖x‖22",
+          "mathCount": 1,
+          "matrixRows": 0,
+          "matrixCells": 0,
+          "fractions": 0,
+          "width": 208,
+          "height": 47.01666259765625
+        }
+      },
+      {
+        "label": "fallbackRule",
+        "equalNormalizedText": true,
+        "control": {
+          "renderedText": "ab",
+          "mathCount": 1,
+          "matrixRows": 0,
+          "matrixCells": 0,
+          "fractions": 0,
+          "width": 208,
+          "height": 15.399993896484375
+        },
+        "worker": {
+          "renderedText": "ab",
+          "mathCount": 1,
+          "matrixRows": 0,
+          "matrixCells": 0,
+          "fractions": 0,
+          "width": 208,
+          "height": 15.399993896484375
+        }
+      },
+      {
+        "label": "fallbackTag",
+        "equalNormalizedText": true,
+        "control": {
+          "renderedText": "a2+b2=c2(1)",
+          "mathCount": 1,
+          "matrixRows": 1,
+          "matrixCells": 4,
+          "fractions": 0,
+          "width": 208,
+          "height": 18.666671752929688
+        },
+        "worker": {
+          "renderedText": "a2+b2=c2(1)",
+          "mathCount": 1,
+          "matrixRows": 1,
+          "matrixCells": 4,
+          "fractions": 0,
+          "width": 208,
+          "height": 18.666671752929688
+        }
+      }
+    ],
+    "qaWorker": {
+      "requested": 8,
+      "generated": 8,
+      "mounted": 8,
+      "fallback": 2,
+      "errors": 0,
+      "stale": 0,
+      "pendingPeak": 4
+    },
+    "screenshots": {
+      "control": "../images/reader-math-core-qa-control-2026-12-09.png",
+      "worker": "../images/reader-math-core-qa-worker-2026-12-09.png"
+    }
+  }
+}

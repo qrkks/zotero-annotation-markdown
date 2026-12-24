@@ -15,6 +15,7 @@ English | [简体中文](#简体中文)
 
 ### Performance investigations
 
+- [Reader rendering performance: real PDF, MathML, and Rust Worker](test-evidence/2026-12-09-reader-rendering-performance.md#english-summary)
 - [Document-opening acceleration: deferred experiment and preserved tests](performance-investigations/2026-10-14-reader-startup-deferred.md)
 - [Large Reader startup: progressive rendering assessment (English and Chinese)](performance-investigations/2026-10-13-reader-startup-assessment.md)
 - [Reader startup fixes and repeat-test decision (English and Chinese)](performance-investigations/2026-10-14-reader-startup-fixes.md)
@@ -37,6 +38,7 @@ The English pages are the source of truth for release and developer documentatio
 
 ### 性能调查记录
 
+- [Reader 标注渲染性能：真实 PDF、MathML 与 Rust Worker](test-evidence/2026-12-09-reader-rendering-performance.md#简体中文)
 - [文件打开加速：独立分支与暂缓发布决定](performance-investigations/2026-10-14-reader-startup-deferred.md)
 - [超大批注 Reader 启动：渐进渲染评估（中英双语）](performance-investigations/2026-10-13-reader-startup-assessment.md)
 - [Reader 启动修复与重复测试决策（中英双语）](performance-investigations/2026-10-14-reader-startup-fixes.md#简体中文)
