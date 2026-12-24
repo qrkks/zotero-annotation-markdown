@@ -35,7 +35,7 @@ describe("createNativeAnnotationRowLazyController", () => {
     expect(pageWindow.eval).not.toHaveBeenCalled();
   });
 
-  test.each(["10.0.3", "10.0.4", "10.0.6", "9.0.0", "10.1.0", undefined] as const)("probes a compatible Reader independently of Zotero version (%s)", hostVersion => {
+  test.each(["10.0.3", "10.0.4", "10.0.6", "9.0.0", "10.1.0", "11.0", "11.0.1", undefined] as const)("probes a compatible Reader independently of Zotero version (%s)", hostVersion => {
     const start = vi.fn(() => ({ active: true }));
     const stop = vi.fn();
     const pageWindow = { eval: vi.fn(() => ({ start, stop })) };

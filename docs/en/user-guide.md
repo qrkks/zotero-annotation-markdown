@@ -216,6 +216,6 @@ The add-on does not create a separate comment database or bypass Zotero's stored
 
 ## Compatibility
 
-The current implementation declares support for Zotero Desktop 9.0 and 10.0.x. Release validation prioritizes the latest Zotero 10 version. Zotero 9 remains supported on a best-effort basis and can use the native-editor fallback if the fast-editor integration is unavailable.
+The current implementation declares support for Zotero Desktop 9.0 through 11.0.x. Release validation prioritizes the latest Zotero 11 version. Zotero 9 remains supported on a best-effort basis and can use the native-editor fallback if the fast-editor integration is unavailable.
 
 The reader sidebar DOM is not a fully stable public API. Real-Zotero validation should be repeated after Zotero updates, even when automated tests pass.

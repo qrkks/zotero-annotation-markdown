@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.16.5 - 2026-12-24
+
+### Fixed
+
+- Allow installation on Zotero 11.0.x while retaining Zotero 9 and 10 support (#7).
+- Show enlarged diagrams when the Zotero 11 Reader keeps the viewer frame on about:blank.
+- Respect read-only annotations and recover edits when the Reader replaces an annotation row.
+- Update DOMPurify to 3.5.2.
+
 ## 0.16.4 - 2026-10-24
 
 ### Added

@@ -8,7 +8,7 @@
   <a href="https://github.com/qrkks/zotero-annotation-markdown/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/qrkks/zotero-annotation-markdown?display_name=tag&amp;sort=semver"></a>
   <a href="https://github.com/qrkks/zotero-annotation-markdown/releases/latest"><img alt="Latest release downloads" src="https://img.shields.io/github/downloads/qrkks/zotero-annotation-markdown/latest/total?label=latest%20downloads"></a>
   <a href="https://github.com/qrkks/zotero-annotation-markdown/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/qrkks/zotero-annotation-markdown/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="docs/en/user-guide.md#compatibility"><img alt="Zotero 9 and 10" src="https://img.shields.io/badge/Zotero-9%20%7C%2010-CC2936?logo=zotero&amp;logoColor=white"></a>
+  <a href="docs/en/user-guide.md#compatibility"><img alt="Zotero 9, 10 and 11" src="https://img.shields.io/badge/Zotero-9%20%7C%2010%20%7C%2011-CC2936?logo=zotero&amp;logoColor=white"></a>
   <a href="LICENSE"><img alt="License: AGPL-3.0-or-later" src="https://img.shields.io/badge/license-AGPL--3.0--or--later-blue"></a>
   <a href="https://zoteroplugins.org/p/zotero-annotation-markdown"><img alt="Zotero Plugins Atlas grade" src="https://zoteroplugins.org/badge/zotero-annotation-markdown.svg"></a>
 </p>
@@ -84,7 +84,7 @@ Mermaid rendering is experimental and off by default. Enable **Render Mermaid di
 - **Math output:** KaTeX HTML + MathML is the default. Optional native MathML can reduce formula rendering cost; spacing and appearance may differ.
 - **Settings language:** follow Zotero by default, or switch the settings page immediately to 简体中文 or English without changing Zotero’s language.
 - **Safe rendering:** previews are sanitized, stored source stays unchanged, and rendering failures fall back to plain text.
-- **Zotero support:** Zotero Desktop 9.0 and 10.0.x. Current validation prioritizes Zotero 10; see [compatibility details](docs/en/user-guide.md#compatibility).
+- **Zotero support:** Zotero Desktop 9.0 through 11.0.x. Current validation prioritizes Zotero 11; see [compatibility details](docs/en/user-guide.md#compatibility).
 
 ## Installation
 

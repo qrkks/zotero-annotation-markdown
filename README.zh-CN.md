@@ -8,7 +8,7 @@
   <a href="https://github.com/qrkks/zotero-annotation-markdown/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/qrkks/zotero-annotation-markdown?display_name=tag&amp;sort=semver"></a>
   <a href="https://github.com/qrkks/zotero-annotation-markdown/releases/latest"><img alt="最新版下载量" src="https://img.shields.io/github/downloads/qrkks/zotero-annotation-markdown/latest/total?label=latest%20downloads"></a>
   <a href="https://github.com/qrkks/zotero-annotation-markdown/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/qrkks/zotero-annotation-markdown/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="docs/zh-CN/user-guide.md#兼容性"><img alt="Zotero 9 和 10" src="https://img.shields.io/badge/Zotero-9%20%7C%2010-CC2936?logo=zotero&amp;logoColor=white"></a>
+  <a href="docs/zh-CN/user-guide.md#兼容性"><img alt="Zotero 9、10 和 11" src="https://img.shields.io/badge/Zotero-9%20%7C%2010%20%7C%2011-CC2936?logo=zotero&amp;logoColor=white"></a>
   <a href="LICENSE"><img alt="许可证：AGPL-3.0-or-later" src="https://img.shields.io/badge/license-AGPL--3.0--or--later-blue"></a>
   <a href="https://zoteroplugins.org/p/zotero-annotation-markdown"><img alt="Zotero Plugins Atlas 评级" src="https://zoteroplugins.org/badge/zotero-annotation-markdown.svg"></a>
 </p>
@@ -84,7 +84,7 @@ Mermaid 渲染是默认关闭的实验性功能。在设置中开启 **渲染 Me
 - **公式输出**：默认使用 KaTeX HTML + MathML；可选择原生 MathML 降低公式渲染开销，但间距和外观可能有所不同。
 - **设置页语言**：默认跟随 Zotero，也可立即切换为简体中文或 English，不需要改变 Zotero 的语言。
 - **安全渲染**：预览经过清理，保存的源码保持不变，渲染失败时回退为纯文本。
-- **Zotero 兼容**：支持 Zotero Desktop 9.0 和 10.0.x，目前优先在 Zotero 10 上验证；详见[兼容性说明](docs/zh-CN/user-guide.md#兼容性)。
+- **Zotero 兼容**：支持 Zotero Desktop 9.0 至 11.0.x，目前优先在 Zotero 11 上验证；详见[兼容性说明](docs/zh-CN/user-guide.md#兼容性)。
 
 ## 安装
 

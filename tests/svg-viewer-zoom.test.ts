@@ -51,6 +51,26 @@ function fixture(width = 1000, height = 500, readerSize?: number[]) {
 }
 
 describe("SVG viewer zoom and pan", () => {
+  test("reveals decoded diagrams when Zotero 11 keeps about:blank without a load event", async () => {
+    const callbacks: FrameRequestCallback[] = [];
+    const raf = vi.spyOn(window, "requestAnimationFrame").mockImplementation(cb => callbacks.push(cb));
+    try {
+      const { frame, image } = fixture();
+      const overlay = requireValue(frame.parentElement);
+      const decode = vi.fn(async () => {});
+      Object.defineProperty(image, "decode", { value: decode });
+      Object.defineProperty(requireValue(frame.contentDocument), "readyState", { value: "complete" });
+      expect(frame.contentDocument?.documentURI).toBe("about:blank");
+      for (let i = 0; i < 3; i++) requireValue(callbacks.shift())(i);
+      expect(overlay.style.opacity).toBe("0");
+      expect(decode).toHaveBeenCalledOnce();
+      await Promise.resolve();
+      expect(overlay.style.opacity).toBe("");
+    } finally {
+      raf.mockRestore();
+    }
+  });
+
   test("has one Fit reset, shows the current percentage and fits oversized diagrams", () => {
     const f = fixture();
     expect(requireValue(f.image).width).toBe(360); expect(requireValue(f.image).height).toBe(180);

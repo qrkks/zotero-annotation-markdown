@@ -152,13 +152,16 @@ export function createSvgPreviewViewer({ document: doc, isEnabled, isLinkedImage
     win?.addEventListener("wheel", handle, { capture: true, passive: false });
     win?.addEventListener("resize", resize);
     populate();
-    // Some privileged Gecko frames miss their final load notification. Check
-    // only the explicit final document, keeping the provisional image hidden.
+    // Zotero 11 can keep a populated about:blank without firing load.
+    // Give srcdoc two frames to replace it. A later load still repopulates
+    // the new document, and revealWhenReady checks the decoded image owner.
     let readinessFrames = 0;
     const waitForFinalDocument = () => {
       if (!frame.isConnected || !overlay?.contains(frame)) return;
       frameReadyRequest = undefined;
-      if (frame.contentDocument?.documentURI === "about:srcdoc" && frame.contentDocument.readyState === "complete") {
+      const content = frame.contentDocument;
+      if (content?.readyState === "complete" && (content.documentURI === "about:srcdoc" ||
+          (readinessFrames >= 2 && content.documentURI === "about:blank"))) {
         populate(); revealWhenReady();
       } else if (++readinessFrames < 120) {
         frameReadyRequest = win?.requestAnimationFrame?.(waitForFinalDocument);
